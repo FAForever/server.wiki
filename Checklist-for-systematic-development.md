@@ -2,7 +2,7 @@
 * [ ] Automating as much of the initial setup as possible
 * [ ] Architecture overview
 * [ ] Documentation of technology stack
-* [ ] Contribution guidelines
+* [ ] Contribution guidelines including Definition of Done
 * [ ] Semantic versioning
 * [ ] Well defined maintenance windows
 * [ ] Roadmap
