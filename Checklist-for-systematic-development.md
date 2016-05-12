@@ -3,6 +3,7 @@
 * [ ] Architecture overview
 * [ ] Documentation of technology stack
 * [ ] Contribution guidelines including Definition of Done
+* [ ] Definition of Ready
 * [ ] Semantic versioning
 * [ ] Well defined maintenance windows
 * [ ] Roadmap
