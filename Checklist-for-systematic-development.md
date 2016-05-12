@@ -8,3 +8,4 @@
 * [ ] Roadmap
 * [ ] Automated system test
 * [ ] Well defined issues with explanation and entry points
+* [ ] Advertise development and **emphasize how developers benefit** (knowledge, experience, prestige, benefits)
