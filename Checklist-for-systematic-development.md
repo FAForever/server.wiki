@@ -1,4 +1,4 @@
-* [ ] *Working* documentation on how to get the server up and running locally
+* [x] *Working* documentation on how to get the server up and running locally
 * [ ] Automating as much of the initial setup as possible
 * [ ] Architecture overview
 * [ ] Documentation of technology stack
