@@ -5,7 +5,7 @@
 * [ ] Contribution guidelines including Definition of Done
 * [ ] Definition of Ready
 * [ ] Semantic versioning
-* [ ] Well defined maintenance windows
+* [x] Well defined maintenance windows
 * [ ] Roadmap
 * [ ] Automated system test
 * [ ] Well defined issues with explanation and entry points
