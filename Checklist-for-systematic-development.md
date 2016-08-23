@@ -4,7 +4,7 @@
 * [ ] Documentation of technology stack
 * [ ] Contribution guidelines including Definition of Done
 * [ ] Definition of Ready
-* [ ] Semantic versioning
+* [x] Semantic versioning
 * [x] Well defined maintenance windows
 * [ ] Roadmap
 * [ ] Automated system test
