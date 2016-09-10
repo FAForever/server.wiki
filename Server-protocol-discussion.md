@@ -10,15 +10,6 @@ A message looks like this (off the top of my head): `{"action": "JoinGame", "chu
 1. However `chuncks` shouldn't be misspelled. But instead of `chunks` I'd call it `args` or `arguments`, because that's what it is; the arguments for the function to be called.
 1. All `action`s are CamelCase, except `connectedToHost` and `pong`
 
-## Proxy protocol
-### Summary
-The proxy protocol is used to exchange binary data between two players during the game (when they have no connection to each other). From client to server it looks like: `<(int32)package-size><(int16)playerNumber><(int16)playerUid><byte-array>`
-
-### Thoughts
-1. Proprietary and lightweight. I'm fine with that.
-1. One critical issue however is that a player's UID can actually be larger than int16, resulting in integer overflow. This will lead to unspecified behavior. I'd be interesting to see a list of actual UIDs and player names to figure out if there are actually colliding UIDs out there.
-1. The (unused) p2p proxy code reads/writes IP addresses as 4 bytes, preventing IPv6 addresses
-
 ## Lobby protocol
 ### Summary
 The lobby protocol is used to exchange data between the FAF server and the FAF client.
