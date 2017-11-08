@@ -27,6 +27,7 @@ then connect to your db :
 then      
 `source WhereverItIs/dump.sql`      
 
+You can if you wish, edit the password/login for the db instead of using banana as a password.
 
 ## Commons errors & their solutions
 ### Error in the log of faf-python-server container about statsd
@@ -57,6 +58,16 @@ Then edit all run_anope.sh files and edit "hile true" to "while true"
 `docker rm faf-unrealircd`         
 `docker-compose build faf-unrealircd`   
 `docker-compose up faf-unrealircd`          
+
+
+### Issue with the UID
+The private key you added in the config.py file is not linked to the public key used by the uid executable, so you need to edit the db about your user you are using to connect to the test server :     
+Connect to the db :       
+`docker exec -ti faf-db mysql -uroot -pbanana`       
+Then edit the table :                 
+`use faf;`              
+`select * from login where login='test';`     
+`UPDATE login set steamid=1 where login='test';`      
 
 
 ### Cannot host & join a game or same for ladder (the client is stucked on updating faf forever"      
