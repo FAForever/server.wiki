@@ -28,7 +28,7 @@ You forgot to start the statsd container.
 
 ### Error in the log of faf-python-server container about some tables  
 You have to manually create them, so first connect to your db, for example :  
-`docker exec -ti faf-db mysql -uroot -pbanana`
+`docker exec -ti faf-db mysql -uroot -pbanana`  
 then you have to create the tables missing, which are (I can't find what I did exactly anymore...)
 It was like "create table tablename likes update_faf_files; or something...
 (TODO)
