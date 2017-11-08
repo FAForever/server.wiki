@@ -48,9 +48,16 @@ There is probably a less dirty solution but you can edit the file config.py loca
 `PRIVATE_KEY_BLOBS = PRIVATE_KEY_BLOBS.split(';')`    
 
 ### Restarting forever for faforever/faf-unrealircd  (the irc chat, no irc chat up when you connect to the server)      
-You can see the logs by doing :     
-`docker logs --timestamps faf-unrealircd`    
-But I have not found a solution yet.    
+You can see the logs by doing :            
+`docker logs --timestamps faf-unrealircd`          
+First you have to find a file, do this :         
+find / | grep "run_anope.sh"       
+Then edit all run_anope.sh files and edit "hile true" to "while true"          
+`docker stop faf-unrealircd`         
+`docker rm faf-unrealircd`         
+`docker-compose build faf-unrealircd`   
+`docker-compose up faf-unrealircd`          
+
 
 ### Cannot host & join a game or same for ladder (the client is stucked on updating faf forever"      
 No solution found yet    
