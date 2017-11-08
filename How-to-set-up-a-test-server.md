@@ -5,28 +5,33 @@ Clone the faf-stack repository
 In the server repository, do : 
 `cp faf-server.example.pem faf-server.pem`
 
-Go to the docker-compose.yml file in faf-stack, in the faf-python-server, edit the build to where you cloned the server repository, for example : 
+Go to the docker-compose.yml file in faf-stack, in the faf-python-server, edit the build to where you cloned the server repository, for example :   
 `build: ../server`
-If the faf-python-server container is running : 
+If the faf-python-server container is running :  
 `docker stop $(docker ps -a -q)`
 `docker rm $(docker ps -a -q)`
 `docker-compose build faf-python-server`
 
-Then start : 
+Then start the containers:   
 docker-compose up -d faf-statsd-exporter
 docker-compose up -d faf-python-server 
 docker-compose up -d faf-unrealircd 
 
-ocker exec -ti faf-db mysql -uroot -pbanana
+You can see logs by doing for example :    
+`docker logs --timestamps faf-python-server`
 
-docker logs --timestamps faf-python-server
- docker-compose up -d faf-python-server
-docker-compose build faf-python-server
 
-## Commons errors & their solutions : 
+## Commons errors & their solutions
 ### Error in the log of faf-python-server container about statsd
 You forgot to start the statsd container.
 `docker-compose up -d faf-statsd-exporter`
+
+### Error in the log of faf-python-server container about some tables  
+You have to manually create them, so first connect to your db, for example :  
+`docker exec -ti faf-db mysql -uroot -pbanana`
+then you have to create the tables missing, which are (I can't find what I did exactly anymore...)
+It was like "create table tablename likes update_faf_files; or something...
+(TODO)
 
 ### Error in the log of faf-python-server container about private key
 There is probably a less dirty solution but you can edit the file config.py located in server folder and edit it : 
@@ -35,14 +40,19 @@ There is probably a less dirty solution but you can edit the file config.py loca
 `PRIVATE_KEY_BLOBS = 'MIICWwIBAAKBgQCtkJA/oWgacOXpdsFMoO9nMh4mKJDR9dHDRbEOt0+AivOUoNP5yPiOgpCcJ6eV15nTMintjAFNqeBvYySrhFP1dLoI0jB65iA031V3qS7ls7oSQSgqgbsB9EHfN7/qJqSBF00a2ZHBA7dGak+n89DITqhnPNH/iwkXDaz2B0LOFQIBJQKBgDz7cPPDFr0ulfgU987QwtE7H1mD39sRLgZWwas5fMxMfxiLiL+LzPPNAmBg9bEwE3O3rd3XPrpsHmxTRDxDQBdkdFiMttRe6gCAOvCx339Ej6UkO1kIk1fi09XCtFuB8YvyhKe5WJxUDC6BzpduRhyv0h/AozjNzZaAFu2phsUtAkEA0/Pa2gFbjNksVYyevqhb4roG5oQ3ue81IsV82uMmyutaSX+SMzTjOMMwvVTDj47zbvgGIwnsqmsSJDWd0Pk3tQJBANGibQU6dCPAuFfmBHoeH5e1+kJJzf4ocDg1KVoWg9YxDqVnq0gR5cgMfZ39q4zcvk28y6a8cTRok6RJx3sseOECQQCr2noYi3qpjX3kf9qobNThWI/5LO7pyN75mTTNJuEu6FcLKSputUKcufAqzxsac+f5HCCmycbPXbuuqANrKu7lAkEAglA17n5IMeaAbf2vwYhY0+2pZ3n8lxI365arAKY2RuA5iWn02cXvs7S8yf6NO+MqMFLDyIL6QyxAGgRZaD49TQJAZKlAONqb8lP/4UTfYn/EPDtApBJrTOGyWUmT31U0x/r2UCSU6XClk8fxYrSDO4WNheYL0iQh89J6tiAaV2SqVQ=='`
 `PRIVATE_KEY_BLOBS = PRIVATE_KEY_BLOBS.split(';')`
 
-### Restarting forever for faforever/faf-unrealircd  (the irc chat) : 
+### Restarting forever for faforever/faf-unrealircd  (the irc chat, no irc chat up when you connect to the server)  
 You can see the logs by doing : 
 `docker logs --timestamps faf-unrealircd`
 But I have not found a solution yet.
 
-### Cannot host & join a game or same for ladder (the client is stucked on updating faf forever" :
+### Cannot host & join a game or same for ladder (the client is stucked on updating faf forever"  
 No solution found yet
 
+### Check version issue  
+There is probably a better solution but right now in the "server/lobbyconnection.py" file, edit the method like this:
+def check_version(self, message):
+    return True
 
-# Python client side
+
+# Python client side  
 TODO
