@@ -61,10 +61,10 @@ Then edit all run_anope.sh files and edit "hile true" to "while true"
 
 
 ### Issue with the UID
-The private key you added in the config.py file is not linked to the public key used by the uid executable, so you need to edit the db about your user you are using to connect to the test server :     
+The private key you added in the config.py file is not linked to the public key used by the uid executable, so you need to edit the db about your account you are using to connect to the test server :     
 Connect to the db :       
 `docker exec -ti faf-db mysql -uroot -pbanana`       
-Then edit the table of your user, for example mine is called test:                 
+Then edit the table login for your account, for example mine is called 'test' and has 'test_password' as password :                 
 `use faf;`              
 `select * from login where login='test';`     
 `UPDATE login set steamid=1 where login='test';`      
