@@ -62,4 +62,12 @@ def check_version(self, message):
 
 
 # Python client side      
-TODO    
+TODO     
+(not sure it is enough)      
+Edit %appdata%\Roaming\ForgedAllianceForever\FA Lobby.ini :           
+Add these lines at the end of files :                
+`[lobby]`     
+`host=ipofyourtestserver`     
+`[chat]`     
+`host=ipofyourtestserver`     
+The ipofyourtestserver can also be localhost, depends where the server is (on your machine or not).     
