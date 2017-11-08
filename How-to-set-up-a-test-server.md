@@ -20,6 +20,13 @@ docker-compose up -d faf-unrealircd
 You can see logs by doing for example :    
 `docker logs --timestamps faf-python-server`
 
+It is also advised to dump an old db to your db :         
+Download the dump.sql https://github.com/FAForever/faf-db-dump            
+then connect to your db :    
+`docker exec -ti faf-db mysql -uroot -pbanana`       
+then      
+`source WhereverItIs/dump.sql`      
+
 
 ## Commons errors & their solutions
 ### Error in the log of faf-python-server container about statsd
