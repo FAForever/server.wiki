@@ -5,7 +5,7 @@ Clone the faf-stack repository
 In the server repository, do :     
 `cp faf-server.example.pem faf-server.pem`    
 
-Go to the docker-compose.yml file in faf-stack, in the faf-python-server, edit the build to where you cloned the server repository, for example :       
+Go to the docker-compose.yml file in faf-stack folder (cd faf-stack), in the faf-python-server, edit the build to where you cloned the server repository, for example :       
 `build: ../server`    
 If the faf-python-server container is running :      
 `docker stop $(docker ps -a -q)`    
