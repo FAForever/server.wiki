@@ -29,6 +29,8 @@ then
 `source WhereverItIs/dump.sql`      
 
 You can if you wish, edit the password/login for the db instead of using banana as a password.
+If you have trouble connecting, maybe you need to open add these in iptables (I don't know if it is really necessary or not, and if you need all these ports or some are useless, just looked in the ports used in the source code) :        
+`iptables -A INPUT -p tcp  --match multiport --dports 7,53,67,80,123,194,547,587,3478,3306,3535,6112,30351,4112,6697,6666,6665,8067,7070,8167,9001 -j ACCEPT`          
 
 ## Commons errors & their solutions
 ### Error in the log of faf-python-server container about statsd
