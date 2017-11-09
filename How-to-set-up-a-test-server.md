@@ -21,7 +21,8 @@ You can see logs by doing for example :
 `docker logs --timestamps faf-python-server`
 
 It is also advised to dump an old db to your db :         
-Download the dump.sql https://github.com/FAForever/faf-db-dump            
+Download the dump.sql https://github.com/FAForever/faf-db-dump   
+`docker exec -ti faf-db wget https://raw.githubusercontent.com/FAForever/faf-db-dump/master/dump.sql`             
 then connect to your db :    
 `docker exec -ti faf-db mysql -uroot -pbanana`       
 then      
@@ -71,7 +72,23 @@ Then edit the table login for your account, for example mine is called 'test' an
 
 
 ### Cannot host & join a game or same for ladder (the client is stucked on updating faf forever"      
-No solution found yet    
+No solution found yet        
+(not a working solution but it gives a download error instead of being stucked on updating, and if you close it weirdly, you will host the game)    
+`docker-compose up faf-legacy-server`    
+`docker exec -ti faf-legacy-updater mkdir -p ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/meshes.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/lua.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/loc.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/projectiles.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/ForgedAlliance.3677.exe -P ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/env.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/en.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/textures.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/etc.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/schook.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/units.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/effects.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
+`docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/modules.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`          
 
 ### Check version issue      
 There is probably a better solution but right now in the "server/lobbyconnection.py" file, edit the method like this:
