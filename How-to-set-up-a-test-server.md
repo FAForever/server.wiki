@@ -75,8 +75,8 @@ Then edit the table login for your account, for example mine is called 'test' an
 
 
 ### Cannot host & join a game or same for ladder (the client is stucked on updating faf forever"      
-No solution found yet        
-(not a working solution but it gives a download error instead of being stucked on updating, and if you close it weirdly, you will host the game)    
+No good solution found yet        
+(working solution but it uses content.faforever.com (from the prod server) instead of your own one)    
 `docker-compose up faf-legacy-server`    
 `docker exec -ti faf-legacy-updater mkdir -p ../content/faf/updaterNew/updates_faf_files/`    
 `docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/meshes.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
@@ -92,6 +92,18 @@ No solution found yet
 `docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/units.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
 `docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/effects.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`    
 `docker exec -ti faf-legacy-updater wget  content.faforever.com/faf/updaterNew/updates_faf_files/modules.3677.nxt -P ../content/faf/updaterNew/updates_faf_files/`          
+
+Then edit these files :     
+` faf-stack/config.template/faf-legacy-updater/updater.conf`       
+`faf-stack/config/faf-legacy-updater/updater.conf`     
+`And replace 'localhost' by 'content.faforever.com'`     
+`docker stop faf-legacy-updater`            
+`docker rm faf-legacy-updater`            
+`docker-compose build faf-legacy-updater`            
+`docker-compose up -d faf-legacy-updater`            
+So right now it won't download the files located locally on the server but download them from content.faforever.com (half working solution).    
+
+The update is chosen based on the 'updates_faf_files' if you want to play a normal game, it will take the latest version and download the files associated with it. So you need to have the files on your server (like I showed with with wget for faf-legacy-updater) but also update this table.
 
 ### Check version issue      
 There is probably a better solution but right now in the "server/lobbyconnection.py" file, edit the method like this:
