@@ -1,13 +1,15 @@
 * Connecting to the test server : ✔️ 
 * Irc : ✔️
-* Hosting & joining game : ❌ /✔️ (not really working, I replaced all the links to faforever.com by the test server one, but unforunately not working with it, but if instead you let content.faforever.com then it will work...)
+* Hosting & joining game : ❌ /✔️ (not really working, I replaced all the links to faforever.com by the test server one, but unfortunately not working with it, but if instead you let content.faforever.com then it will work...)
 * Leaderboard : ❌
 * Vault : ❌
 * Unit db : ❓
 * Rating : ❓
 * Replay : ❓ 
 * Coop mission : ❓ 
-Unfortunately I'm stucked on fixing the hosting & joining game (got a timeout when it is trying to get the files and I haven't found a solution)
+
+### LAST info : 
+Unfortunately I'm stucked on fixing the hosting & joining game (got a timeout when it is trying to get the files and I haven't found a solution), I also replaced in all the files faforever.com (client & server side) by the vps one.
 
 
 
@@ -46,6 +48,10 @@ You can if you wish, edit the password/login for the db instead of using banana 
 
 If you have trouble connecting, maybe you need to open add these in iptables (I don't know if it is really necessary or not, and if you need all these ports or some are useless, just looked in the ports used in the source code) :        
 `iptables -A INPUT -p tcp  --match multiport --dports 7,53,67,80,123,194,547,587,3478,3306,3535,6112,30351,4112,6697,6666,6665,8067,7070,8167,9001 -j ACCEPT`          
+iptables -A INPUT -p tcp  --match multiport --dports 80,443,9125,194,3535,8000,6112,4112,30351,8001,11002,6665 -j ACCEPT
+iptables -A INPUT -p tcp  --match multiport --dports 6666,6667,6697,9102,9104,9105,9125,15000,8099,5000,8098 -j ACCEPT
+iptables -A INPUT -p tcp  --match multiport --dports 8092,3000,8090,8030,8020,8093,9090,8091,3535 -j ACCEPT
+(some ports are present 2 times but it shouldn't matter)
 
 #endtime not present in db : 
 You have to have the latest version, you can check what version you have in the table `schema_version`
