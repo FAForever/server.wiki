@@ -38,11 +38,19 @@ If you have trouble connecting, maybe you need to open add these in iptables (I 
 You forgot to start the statsd container.    
 `docker-compose up -d faf-statsd-exporter`    
 
-### Error in the log of faf-python-server container about some tables  
-You have to manually create them, so first connect to your db, for example :      
-`docker exec -ti faf-db mysql -uroot -pbanana`      
-then you have to create the tables missing, which are (I can't find what I did exactly anymore...)    
-It was like "create table tablename likes update_faf_files; or something...    
+### Error in the log of faf-python-server container about some tables       
+You have to manually create them, so first connect to your db, for example :           
+`docker exec -ti faf-db mysql -uroot -pbanana`                
+then you have to create the tables missing.       
+"Table 'faf.updates_equilibrium_files' doesn't exist"              
+create table updates_equilibrium_files like updates_nomads_files;                 
+"Table 'faf.updates_fafdevelop_files' doesn't exist":          
+create table updates_fafdevelop_files like updates_faf_files;       
+"Table faf.updates_fafdevelop doesn't exist"     
+create table updates_fafdevelop like updates_faf;      
+"Table 'faf.updates_equilibrium' doesn't exist"     
+create table updates_equilibrium like updates_nomads;     
+
 (TODO)    
 
 ### Error in the log of faf-python-server container about private key
@@ -115,6 +123,10 @@ The update is chosen based on the 'updates_faf_files' if you want to play a norm
 There is probably a better solution but right now in the "server/lobbyconnection.py" file, edit the method like this:
 def check_version(self, message):    
     return True
+
+### Db is not wiped even after rmi/rm/volume cleaning
+You need to delete the folder "data" in the faf-stack too.    
+
 
 ### Avoid downloading different version between production & test server
 You have the latest files in order to avoid downloading every time different versions :        
