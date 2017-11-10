@@ -1,3 +1,17 @@
+* Connecting to the test server : ✔️ 
+* Irc : ✔️
+* Hosting & joining game : ❌ /✔️ (not really working, I replaced all the links to faforever.com by the test server one, but unforunately not working with it, but if instead you let content.faforever.com then it will work...)
+* Leaderboard : ❌
+* Vault : ❌
+* Unit db : ❓
+* Rating : ❓
+* Replay : ❓ 
+* Coop mission : ❓ 
+Unfortunately I'm stucked on fixing the hosting & joining game (got a timeout when it is trying to get the files and I haven't found a solution)
+
+
+
+
 # Server side
 Install docker    
 Clone the server repository    
@@ -20,7 +34,7 @@ docker-compose up -d faf-unrealircd
 You can see logs by doing for example :    
 `docker logs --timestamps faf-python-server`
 
-It is also advised to dump an old db to your db :         
+It is also advised to dump an old db to your db (not sure about this part /!\):         
 Download the dump.sql https://github.com/FAForever/faf-db-dump   
 `docker exec -ti faf-db wget https://raw.githubusercontent.com/FAForever/faf-db-dump/master/dump.sql`             
 then connect to your db :    
@@ -32,6 +46,11 @@ You can if you wish, edit the password/login for the db instead of using banana 
 
 If you have trouble connecting, maybe you need to open add these in iptables (I don't know if it is really necessary or not, and if you need all these ports or some are useless, just looked in the ports used in the source code) :        
 `iptables -A INPUT -p tcp  --match multiport --dports 7,53,67,80,123,194,547,587,3478,3306,3535,6112,30351,4112,6697,6666,6665,8067,7070,8167,9001 -j ACCEPT`          
+
+#endtime not present in db : 
+You have to have the latest version, you can check what version you have in the table `schema_version`
+`docker exec -ti faf-db ./migrate.sh`
+
 
 ## Commons errors & their solutions
 ### Error in the log of faf-python-server container about statsd
