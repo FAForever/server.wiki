@@ -73,6 +73,12 @@ Then edit the table login for your account, for example mine is called 'test' an
 `select * from login where login='test';`     
 `UPDATE login set steamid=1 where login='test';`      
 
+### How to make an account to connect on this server 
+For example these ones : you will login with test/test_password or postman/postman
+`docker exec -ti faf-db mysql -uroot -pbanana`                 
+`use faf;`              
+`insert into login (steamid, login, email, password) values ('1', 'test', 'test@example.com', SHA2('test_password', 256));`     
+`insert into login (steamid, login, email, password) values ('2', 'postman', 'postman@example.com', SHA2('postman', 256));`               
 
 ### Cannot host & join a game or same for ladder (the client is stucked on updating faf forever"      
 No good solution found yet        
