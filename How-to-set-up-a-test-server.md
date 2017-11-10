@@ -122,12 +122,13 @@ WIP
 `docker exec -ti faf-legacy-updater mkdir -p ../content/faf/updaterNew/updates_faf_files/ `                       
 `docker exec -ti faf-db mysql -uroot -pbanana`                                     
 `use faf;`                
-INSERT INTO `updates_faf_files` VALUES (1075,22,3689,'etc.3689.nx2','7ccc8eaa854055880d07daaeb045dc1e',0),(1076,12,3689,'env.3689.nx2','6ffd025727d9ffd871e2198ea0385aa7',0),(1077,11,3689,'effects.3689.nx2','6ffb3793a3a5ee00539bb647776ec84f',0),(1078,21,3689,'units.3689.nx2','4f2ffefdbe2320eed9df61faca14e712',0),(1079,15,3689,'meshes.3689.nx2','bd5873107c2f79b965d097e4ca542a18',0),(1080,18,3689,'projectiles.3689.nx2','d6e1ec5f613146ea8caa876d211078d6',0),(1081,19,3689,'schook.3689.nx2','75aa37b5a77d314acf5ad51a59c89eaa',0),(1082,14,3689,'lua.3689.nx2','98d184cb15df5647822ff5f9ca99efa3',0),(1083,13,3689,'loc.3689.nx2','4cae8c7af067f2c2b2dedf7d30a5feb5',0),(1084,20,3689,'textures.3689.nx2','a24fe8fa73bbe50e1c25a522ab74470d',0),(1085,1,3689,'ForgedAlliance.3689.exe','6ca19563c80509050f7693cd19d1526e',0);       
-Once you updated the table you can now download the files by using this script 
-https://gist.github.com/MathieuB8/e3fed851452a3c9062d3e5d7c1724afb
-or this one (original one which has been edited in the above link but it will download lot of differents things) : 
-https://gist.github.com/duk3luk3/f247be7844646929729bf2ed5d9d3dd7
-
+INSERT INTO `updates_faf_files` VALUES (1075,22,3689,'etc.3689.nx2','7ccc8eaa854055880d07daaeb045dc1e',0),(1076,12,3689,'env.3689.nx2','6ffd025727d9ffd871e2198ea0385aa7',0),(1077,11,3689,'effects.3689.nx2','6ffb3793a3a5ee00539bb647776ec84f',0),(1078,21,3689,'units.3689.nx2','4f2ffefdbe2320eed9df61faca14e712',0),(1079,15,3689,'meshes.3689.nx2','bd5873107c2f79b965d097e4ca542a18',0),(1080,18,3689,'projectiles.3689.nx2','d6e1ec5f613146ea8caa876d211078d6',0),(1081,19,3689,'schook.3689.nx2','75aa37b5a77d314acf5ad51a59c89eaa',0),(1082,14,3689,'lua.3689.nx2','98d184cb15df5647822ff5f9ca99efa3',0),(1083,13,3689,'loc.3689.nx2','4cae8c7af067f2c2b2dedf7d30a5feb5',0),(1084,20,3689,'textures.3689.nx2','a24fe8fa73bbe50e1c25a522ab74470d',0),(1085,1,3689,'ForgedAlliance.3689.exe','6ca19563c80509050f7693cd19d1526e',0);        
+Once you updated the table you can now download the files by using this script                
+https://gist.github.com/MathieuB8/e3fed851452a3c9062d3e5d7c1724afb    
+or this one (original one which has been edited in the above link but it will download lot of differents things) :    
+https://gist.github.com/duk3luk3/f247be7844646929729bf2ed5d9d3dd7     
+Once you started the script, it will download the files in a folder, copy it to the container :             
+`docker cp updates_faf_files/  faf-legacy-updater:/content/faf/updaterNew/`  
 # Python client side      
 TODO     
 (not sure it is enough)      
